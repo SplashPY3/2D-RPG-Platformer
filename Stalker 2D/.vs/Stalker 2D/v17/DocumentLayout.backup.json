@@ -1,0 +1,54 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\wansh\\GameProjects\\Stalker 2D\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{4B05FEE8-6BE3-458D-E9B6-DFEBA5560590}|Assembly-CSharp.csproj|c:\\users\\wansh\\gameprojects\\stalker 2d\\assets\\scripts\\basicenemyhumanscript.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B05FEE8-6BE3-458D-E9B6-DFEBA5560590}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\basicenemyhumanscript.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B05FEE8-6BE3-458D-E9B6-DFEBA5560590}|Assembly-CSharp.csproj|c:\\users\\wansh\\gameprojects\\stalker 2d\\assets\\scripts\\pistolscript.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B05FEE8-6BE3-458D-E9B6-DFEBA5560590}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\pistolscript.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PistolScript.cs",
+              "DocumentMoniker": "C:\\Users\\wansh\\GameProjects\\Stalker 2D\\Assets\\Scripts\\PistolScript.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PistolScript.cs",
+              "ToolTip": "C:\\Users\\wansh\\GameProjects\\Stalker 2D\\Assets\\Scripts\\PistolScript.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PistolScript.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-29T15:03:23.58Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "BasicEnemyHumanScript.cs",
+              "DocumentMoniker": "C:\\Users\\wansh\\GameProjects\\Stalker 2D\\Assets\\Scripts\\BasicEnemyHumanScript.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\BasicEnemyHumanScript.cs",
+              "ToolTip": "C:\\Users\\wansh\\GameProjects\\Stalker 2D\\Assets\\Scripts\\BasicEnemyHumanScript.cs",
+              "RelativeToolTip": "Assets\\Scripts\\BasicEnemyHumanScript.cs",
+              "ViewState": "AgIAACcBAAAAAAAAAAAAAOkAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-24T15:35:12.159Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

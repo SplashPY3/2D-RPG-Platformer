@@ -1,0 +1,122 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class PlayerMovement : MonoBehaviour
+{
+    public Rigidbody2D rb;
+    private float horizontal;
+    public float speed = 10f;
+    private float _ogSpeed;
+    public float force = 50f;
+    public bool isSprinting;
+    public bool isJumping;
+    [SerializeField] private bool _isGrounded = true;
+    [SerializeField] private bool _canSprint;
+    [SerializeField] private bool _canJump;
+
+    public PlayerHealth PlayerHealthScript;
+
+    void Start()
+    {
+        _ogSpeed = speed;
+
+        PlayerHealth PlayerHealthScript = GetComponent<PlayerHealth>();
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        _canSprint = PlayerHealthScript.canSprint;
+        _canJump = PlayerHealthScript.canJump;
+
+        bool _shiftHeldDuringLockout = PlayerHealthScript.shiftHeldDuringLockout;
+
+        horizontal = Input.GetAxisRaw("Horizontal"); // getting horizontal input
+
+        if (Input.GetButtonDown("Jump") && _isGrounded && _canJump) // if the player jumps and isGrounded is true then
+        {
+            rb.velocity = new Vector2(rb.velocity.x, force); // make the player jump
+            _isGrounded = false; // and restrict jumping while in mid air
+            isJumping = true;
+        }
+
+        if (Input.GetButtonDown("Jump") && rb.gravityScale > 2) // if the player jumps and the gravity scale is bigger than 2
+        {
+            isJumping = true;
+
+            while (rb.gravityScale > 2) // this is the part for variable jump height
+            {
+                rb.gravityScale -= 1; // then reduce the gravity scale
+            }
+        }
+
+        if (Input.GetKey(KeyCode.LeftControl))
+        {
+            Crouch();
+        } else
+        {
+            Uncrouch();
+        }
+
+        if (Input.GetKey(KeyCode.LeftShift) && _canSprint && _shiftHeldDuringLockout.Equals(false))
+        {
+            Sprint();
+
+        } else
+        {
+            Unsprint();
+        }
+
+        if (rb.velocity.y < 0 || Input.GetButtonUp("Jump")) // if the player is falling or releases the jump button then
+        {
+            isJumping = false;
+            rb.gravityScale = 5f; // bring the gravity scale back to normal
+        }
+
+        // if Jump is pressed and is held for less than half a second or less just jump g-scale not affected // great note for how to get features done. Write things down first, then get to coding
+        // but if jump held longer than n time and g-scale is more or equal to 2 then decrease g-scale
+
+        rb.velocity = new Vector2(horizontal * speed, rb.velocity.y); // moving the player
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.layer.Equals(LayerMask.NameToLayer("Ground"))) // if the player collides with anyting but a goomba or a turtle then
+        {
+            _isGrounded = true; // isGrounded remains true
+            isJumping = false;
+        }
+    }
+
+    void Crouch()
+    {
+        Vector2 scale = transform.localScale;
+        scale.y = 0.6f;
+        transform.localScale = scale;
+    }
+
+    void Uncrouch()
+    {
+        Vector2 scale = transform.localScale;
+        scale.y = 1f;
+        transform.localScale = scale;
+    }
+
+    void Sprint()
+    {
+        float new_speed = 7;
+        speed = new_speed;
+
+        isSprinting = true;
+    }
+
+    void Unsprint()
+    {
+        speed = _ogSpeed;
+        isSprinting = false;
+    }
+}
